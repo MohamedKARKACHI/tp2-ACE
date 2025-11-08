@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd
+                           http://www.springframework.org/schema/context
+                           http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- Enable component scanning for annotation-based configuration -->
+    <context:component-scan base-package="dao, metier"/>
+    
+    <!-- Production Data Access Object Bean Definition -->
+    <bean id="productionDao" class="dao.DaoImpl" scope="singleton">
+        <description>Production environment data access implementation</description>
+    </bean>
+
+    <!-- Development Data Access Object Bean Definition -->
+    <bean id="developmentDao" class="dao.DaoImpl2" scope="singleton">
+        <description>Development environment data access implementation with mock data</description>
+    </bean>
+
+    <!-- Business Service Bean with Dependency Injection -->
+    <bean id="metier" class="metier.MetierImpl" scope="singleton">
+        <description>Business logic service that performs calculations using injected DAO</description>
+        <!-- Constructor-based dependency injection -->
+        <constructor-arg ref="developmentDao"/>
+        <!-- Alternative: Setter-based injection (commented out) -->
+        <!-- <property name="dao" ref="developmentDao"/> -->
+    </bean>
+
+</beans>
